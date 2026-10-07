@@ -41,3 +41,4 @@ IO
 .solve
 
 node_modules
+.DS_Store

@@ -1,4 +1,11 @@
-#include <bits/stdc++.h>
+#include "bits/stdc++.h"
+#ifdef ONLINE_JUDGE // the judge has no bits/bug.hpp, so it must never be
+                    // included there
+#define debug(...)
+#define debugArr(...)
+#else
+#include "bits/bug.hpp"
+#endif
 using namespace std;
 
 // defines
@@ -20,14 +27,6 @@ using pii = std::pair<ll, ll>;
   cout.tie(0);                                                                 \
   cin.tie(0);                                                                  \
   ios::sync_with_stdio(false);
-
-// Debug - template import
-#ifndef ONLINE_JUDGE
-#include "bits/bug.hpp"
-#else
-#define debug(...)
-#define debugArr(...)
-#endif
 
 // I/O overloads
 template <typename T1, typename T2>
@@ -62,14 +61,15 @@ constexpr ll MOD = 1e9 + 7;
 constexpr long double EPS = 1e-16;
 
 void solve(ll tc) {
-  vi a(3);
-	cin >> a[0] >> a[1] >> a[2];
-	sort(a.begin(), a.end());
-	cout << min(a[2] - a[0], a[1]) << "\n";
+  cout << "new stuff" << nl;
+  int x = 10;
+  string s = "this is dope";
+  debug(x, s);
+  cout << "closing stuff" <<nl;
 }
 
 int main() {
   _lalalalala_ ll t = 1;
-  cin >> t;
+  // cin >> t;
   FOR(i, 1, t) { solve(t); }
 }

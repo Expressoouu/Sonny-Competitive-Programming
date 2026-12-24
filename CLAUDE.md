@@ -29,7 +29,7 @@ g++-15 -std=c++20 -O2 -DONLINE_JUDGE -I. "Contests/X.cpp" -o X
 - `util/template.cpp` — the new-problem template. Structure: aliases (`ll`, `vi`, `vvi`, `pii`), macros (`FOR`/`ROF` inclusive bounds, `all`, `nl`, fast-IO macro `_lalalalala_`), pair/vector/container `<<`/`>>` overloads, variadic `print(...)`, then `solve(ll tc)` called in a per-testcase loop in `main`. Note the template reads `t` from input; remove `cin >> t` for single-case problems.
 - `Contests/` — solved problems (Codeforces rounds, CSES, etc.).
 - `CSES/` — CSES problem set solutions (`intro/`).
-- `LIBRARY/` — snippet library organized by topic (`DataStructures`, `graph`, `tree`, `numberTheory`, `string`, `DP`, `misc`). Files are copy-paste snippets, each with a small demo `main()`; they are not headers meant to be `#include`d. `README.md` has a per-file catalog with completion status. `LIBRARY/STL.md` is an STL cheat sheet. `Roadmap.md` is a Codeforces topic checklist that cross-references library files.
+- `LIBRARY/` — snippet library organized by topic (`DataStructures`, `graph`, `tree`, `numberTheory`, `string`, `DP`, `misc`). Files are copy-paste snippets, each with a small demo `main()`; they are not headers meant to be `#include`d. `LIBRARY/README.md` has a per-file catalog with completion status. `LIBRARY/STL.md` is an STL cheat sheet. `Roadmap.md` is a Codeforces topic checklist that cross-references library files.
 - `bits/` — local `stdc++.h` and `bug.hpp` (the `debug(...)` macro implementation, wrapped in `#ifndef ONLINE_JUDGE` in the template).
 - `util/` — helper scripts. `test.sh` checks the library, `pch.sh` rebuilds the precompiled header. `CopySubmission.py` is a Codeforces scraper with a placeholder cookie.
 - `.cph/`, `.problem/`, `.output/`, `.vscode/` — editor/tooling state (CPH, FastOlympicCoding, VS Code); mostly gitignored.
@@ -37,4 +37,4 @@ g++-15 -std=c++20 -O2 -DONLINE_JUDGE -I. "Contests/X.cpp" -o X
 ## Conventions
 
 - Each library snippet has a demo `main()` that asserts and prints `ok`.
-- When adding a library snippet, also add its entry to the README catalog (and the Roadmap if it covers a listed topic).
+- When adding a library snippet, also add its entry to the `LIBRARY/README.md` catalog (and the Roadmap if it covers a listed topic).

@@ -19,24 +19,28 @@ const ll INF = 1e18;
 // computes A^b via binary exponentiation on matrices
 vector<vector<ll>> MatrixExpo(vector<vector<ll>> A, ll b) {
   ll N = A.size();
-  vector<vector<ll>> ans(N, vector<ll>(N));
-  auto mult = [&](vector<vector<ll>> u,
-                  vector<vector<ll>> v) -> vector<vector<ll>> {
+  auto mult = [&](const vector<vector<ll>> &u,
+                  const vector<vector<ll>> &v) -> vector<vector<ll>> {
+    vector<vector<ll>> ans(N, vector<ll>(N, 0));
     FOR(i, 0, N - 1)
-    FOR(j, 0, N - 1) FOR(k, 0, N - 1) ans[i][j] += u[i][k] * v[k][j];
+    FOR(k, 0, N - 1) FOR(j, 0, N - 1) ans[i][j] = (ans[i][j] + u[i][k] * v[k][j]) % MOD;
     return ans;
   };
-  vector<vector<ll>> I = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+  vector<vector<ll>> I(N, vector<ll>(N, 0));
+  FOR(i, 0, N - 1) I[i][i] = 1;
   while (b) {
-    if (b & 1) {
-      I = mult(I, A);
-    }
+    if (b & 1) I = mult(I, A);
     b >>= 1;
     A = mult(A, A);
   }
+  return I;
 }
 int32_t main() {
   cout.tie(0);
   cin.tie(0);
   ios::sync_with_stdio(false);
+  // demo: [[1,1],[1,0]]^n = [[F(n+1),F(n)],[F(n),F(n-1)]]
+  assert(MatrixExpo({{1, 1}, {1, 0}}, 10)[0][1] == 55);
+  assert(MatrixExpo({{1, 1}, {1, 0}}, 0)[0][0] == 1);
+  cout << MatrixExpo({{1, 1}, {1, 0}}, 1000000000000000000LL)[0][1] << nl;
 }

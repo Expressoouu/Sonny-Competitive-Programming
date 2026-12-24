@@ -38,7 +38,7 @@
 - DP on trees
 - DP with bitmask + broken profile (light exposure)
 - Convex hull trick / divide and conquer optimization (light exposure)
-- Matrix exponentiation for linear recurrences 🟡 (`matrix.cpp` exists but is incomplete — missing return, needs a fix before use)
+- Matrix exponentiation for linear recurrences ✅ (`matrix.cpp`)
 
 ## Math
 

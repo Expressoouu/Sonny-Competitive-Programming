@@ -126,7 +126,7 @@ Most files are snippet templates with small local `main()` demos. In contest use
 
 ### misc
 
-- `LIBRARY/misc/matrix.cpp`: Matrix exponentiation skeleton (needs return/completion before direct use). ⬜ not done
+- `LIBRARY/misc/matrix.cpp`: Matrix exponentiation (NxN, mod MOD) with Fibonacci demo. ✅ done
 - `LIBRARY/misc/pascal.cpp`: Pascal triangle precompute for combinations table. ✅
 - `LIBRARY/misc/sparse_table.cpp`: Sparse table for static RMQ (minimum query). ✅
 - `LIBRARY/misc/prefix_sum_2d.cpp`: 2D prefix sum build + O(1) rectangle sum query (`qry(x1, y1, x2, y2)`). ✅

@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -38,4 +38,11 @@ struct DSU {
   int sze(int a) { return sz[get(a)]; }
 };
 
-int main() { DSU *d = new DSU(100); }
+// demo
+int main() {
+  DSU d(5);
+  assert(d.unn(1, 2) && d.unn(3, 4) && d.unn(2, 4) && !d.unn(1, 3));
+  assert(d.get(1) == d.get(4) && d.get(5) != d.get(1));
+  assert(d.sze(3) == 4 && d.sze(5) == 1);
+  cout << "ok" << nl;
+}

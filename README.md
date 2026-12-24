@@ -69,13 +69,15 @@ g++ -std=c++20 -O2 -DONLINE_JUDGE -I. main.cpp -o main
 
 ### 4) Contest/problem-solving flow
 
-1. Start from `main.cpp` template.
+1. Copy `util/template.cpp` to start a new problem.
 2. Put problem logic inside `solve(...)`.
 3. Keep `debug(...)` while testing locally.
 4. Compile with `-DONLINE_JUDGE` before final submit.
 5. Reuse snippets from `LIBRARY/` as needed.
 
 ## LIBRARY Folder
+
+Run `util/test.sh` to compile and check every snippet.
 
 Most files are snippet templates with small local `main()` demos. In contest use, copy the needed struct/functions into your solution file.
 
@@ -88,11 +90,10 @@ Most files are snippet templates with small local `main()` demos. In contest use
 
 ### DataStructures/SegmentTrees
 
-- `LIBRARY/DataStructures/SegmentTrees/seg_tree.cpp`: Generic segment tree skeleton with `node`, `merge`, build/update/query (intended to customize). [done]
+- `LIBRARY/DataStructures/SegmentTrees/seg_tree.cpp`: Generic segment tree with `node`, `merge`, build/update/query. Set up for minimum + count, customize `node` and `merge`. [done]
 - `LIBRARY/DataStructures/SegmentTrees/seg_lazy.cpp`: Lazy segment tree template for range updates + range sum style query. [done]
 - `LIBRARY/DataStructures/SegmentTrees/merge_sort_tree.cpp`: Merge-sort tree style structure using `multiset` at nodes; supports query for smallest value `>= x` in a range. [done]
 - `LIBRARY/DataStructures/SegmentTrees/sgt_min_max.cpp`: Segment tree for maximum subarray sum (`cs`, `psm`, `ssm`, `mss`) with point update. [done]
-- `LIBRARY/DataStructures/SegmentTrees/seg_lazy`: Compiled Mach-O executable artifact (not source template).
 - `LIBRARY/DataStructures/SegmentTrees/persistent_seg_tree.cpp`: Persistent segment tree: point add, range sum on any version. [done]
 
 ### DataStructures
@@ -175,9 +176,9 @@ Most files are snippet templates with small local `main()` demos. In contest use
 - `LIBRARY/misc/exchange_greedy.cpp`: Exchange argument greedy (weighted job order). [done]
 - `LIBRARY/misc/divide_conquer.cpp`: Merge sort inversion count. [done]
 
-## `main.cpp` Template Explanation
+## `util/template.cpp` Explanation
 
-Your template in `main.cpp` is structured as:
+The template is structured as:
 
 1. **Header and namespace**
    - Includes local `bits/stdc++.h` and uses `std` namespace.
@@ -198,7 +199,7 @@ Your template in `main.cpp` is structured as:
    - `INF`, `MOD`, `EPS` are globally available.
 
 6. **Solve pattern**
-   - `solve(ll tc)` currently reads `N`, then array `A`, and calls `debug(A)`.
+   - `solve(ll tc)` is empty, write the problem logic there.
    - `main()` reads test count `t` and runs the loop for each testcase.
 
 ## `bits/` and Precompiled Header (PCH)

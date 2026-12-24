@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -42,5 +42,5 @@ int32_t main() {
   // demo: [[1,1],[1,0]]^n = [[F(n+1),F(n)],[F(n),F(n-1)]]
   assert(MatrixExpo({{1, 1}, {1, 0}}, 10)[0][1] == 55);
   assert(MatrixExpo({{1, 1}, {1, 0}}, 0)[0][0] == 1);
-  cout << MatrixExpo({{1, 1}, {1, 0}}, 1000000000000000000LL)[0][1] << nl;
+  cout << "ok" << nl;
 }

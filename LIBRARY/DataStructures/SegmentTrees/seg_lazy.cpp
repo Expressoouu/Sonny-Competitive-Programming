@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -15,8 +15,8 @@ using vi = std::vector<ll>;
 
 const int MXN = 2e5 + 10;
 struct node {
-  int n, lzy;
-  node(int n = 0LL) {
+  ll n, lzy;
+  node(ll n = 0LL) {
     this->n = n;
     this->lzy = 0LL;
   }
@@ -50,7 +50,7 @@ void build(int x, int l, int r) {
   tr[x] = merge(tr[x << 1], tr[x << 1 | 1]);
 }
 // range update: adds v lazily over [lq, rq]
-void update(int x, int l, int r, int lq, int rq, int v) {
+void update(int x, int l, int r, int lq, int rq, ll v) {
   push(x, l, r);
   if (rq < l || lq > r) return;
   if (lq <= l && r <= rq) {
@@ -74,26 +74,24 @@ node qry(int x, int l, int r, int lq, int rq) {
   return merge(a, b);
 }
 
-int32_t main() {
-  cin.tie(0);
-  cout.tie(0)->sync_with_stdio(0);
-  int n, q;
-  cin >> n >> q;
-  FOR(i, 0, n - 1) cin >> ar[i];
+// demo: random range adds against a plain array
+int main() {
+  mt19937 rng(1);
+  int n = 20;
+  vi a(n);
+  FOR(i, 0, n - 1) a[i] = ar[i] = rng() % 10;
   build(1, 0, n - 1);
-  while (q--) {
-    int ch;
-    cin >> ch;
-    if (ch == 1) {
-      int l, r, v;
-      cin >> l >> r >> v;
-      l--, r--;
-      update(1, 0, n - 1, l, r, v);
-    } else {
-      ll k;
-      cin >> k;
-      k--;
-      // cout << qry(1, 0, n - 1, k, k).n << nl;
-    }
+  FOR(it, 1, 2000) {
+    int l = rng() % n, r = rng() % n, v = rng() % 10;
+    if (l > r) swap(l, r);
+    update(1, 0, n - 1, l, r, v);
+    FOR(i, l, r) a[i] += v;
+    l = rng() % n, r = rng() % n;
+    if (l > r) swap(l, r);
+    assert(qry(1, 0, n - 1, l, r).n == accumulate(a.begin() + l, a.begin() + r + 1, 0LL));
   }
+  // sums past the int range
+  update(1, 0, n - 1, 0, n - 1, 1000000000);
+  assert(qry(1, 0, n - 1, 0, n - 1).n == accumulate(all(a), 0LL) + n * 1000000000LL);
+  cout << "ok" << nl;
 }

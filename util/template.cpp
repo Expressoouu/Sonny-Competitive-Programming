@@ -18,7 +18,7 @@ using pii = std::pair<ll, ll>;
 #define nl "\n"
 #define F first
 #define S second
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define TRA(it, a) for (auto &it : a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)

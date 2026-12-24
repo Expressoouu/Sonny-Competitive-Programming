@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -32,16 +32,14 @@ void dfs(int u, int p) {
   }
   e2.push_back(u);  // --> type 2 , more usefull
 }
-int32_t main() {
-  cin.tie(0);
-  cout.tie(0)->sync_with_stdio(0);
-  cin >> n;
-  e = n - 1;
-  FOR(i, 1, e) {
-    int a, b;
-    cin >> a >> b;
+// demo: 1-2, 1-3
+int main() {
+  for (auto [a, b] : vector<pair<int, int>>{{1, 2}, {1, 3}}) {
     adj[a].push_back(b);
     adj[b].push_back(a);
   }
   dfs(1, 0);
+  assert((e1 == vi{1, 2, 1, 3, 1}));
+  assert((e2 == vi{1, 2, 2, 3, 3, 1}));
+  cout << "ok" << nl;
 }

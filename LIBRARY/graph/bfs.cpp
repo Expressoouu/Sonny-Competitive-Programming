@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)

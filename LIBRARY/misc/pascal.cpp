@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -29,12 +29,9 @@ void pre() {
   }
 }
 
-void cp() {}
-
-int32_t main() {
-  cout.tie(0);
-  cin.tie(0);
-  ios::sync_with_stdio(false);
+// demo
+int main() {
   pre();
-  cp();
+  assert(nCR[5][2] == 10 && nCR[10][0] == 1 && nCR[10][10] == 1 && nCR[3][5] == 0);
+  cout << "ok" << nl;
 }

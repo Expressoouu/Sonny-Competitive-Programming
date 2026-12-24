@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -27,12 +27,9 @@ int qry(int l, int r) {
   while (1 << (p + 1) <= lr) p++;
   return min(spt[p][l], spt[p][r - (1 << p) + 1]);
 }
-int main() {
-  cin >> n;
-  for (int i = 0; i < n; i++) {
-    cin >> ar[i];
-    spt[0][i] = ar[i];
-  }
+// fills the table from ar[0..n)
+void build() {
+  for (int i = 0; i < n; i++) spt[0][i] = ar[i];
 
   // preprocessing of O(n*log(MAX_N))
   for (int p = 1; p < LOG; p++) {
@@ -40,12 +37,15 @@ int main() {
       spt[p][j] = min(spt[p - 1][j], spt[p - 1][j + (1 << (p - 1))]);
     }
   }
+}
 
-  //  process the queries in [l,r] inclusive
-  cin >> q;
-  while (q--) {
-    int l, r;
-    cin >> l >> r;
-    cout << qry(l, r) << endl;
-  }
+// demo: every range against brute force
+int main() {
+  n = 30;
+  mt19937 rng(1);
+  for (int i = 0; i < n; i++) ar[i] = rng() % 100;
+  build();
+  FOR(l, 0, n - 1)
+  FOR(r, l, n - 1) assert(qry(l, r) == *min_element(ar + l, ar + r + 1));
+  cout << "ok" << nl;
 }

@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -17,12 +17,16 @@ struct node {
   ll minimum, cnt;
   node(ll x = INF) {
     //--> default initializer value.
+    minimum = x;
+    cnt = x != INF;
   }
 };
 
 node merge(node& a, node& b) {
   node rt;
-  //--> merge logic.
+  //--> merge logic. here: minimum and how often it occurs
+  rt.minimum = min(a.minimum, b.minimum);
+  rt.cnt = (a.minimum == rt.minimum ? a.cnt : 0) + (b.minimum == rt.minimum ? b.cnt : 0);
   return rt;
 }
 struct SEGTREE {
@@ -70,22 +74,22 @@ void build(vi& ar, ll x, ll l, ll r) {
   }
 };
 
-int32_t main() {
-  cin.tie(0);
-  cout.tie(0)->sync_with_stdio(0);
-  ll n, q;
-  cin >> n >> q;
-  vi ar(n);
-  FOR(i, 0, n - 1) cin >> ar[i];
-  SEGTREE* s = new SEGTREE(n, ar);
-  while (q--) {
-    ll a, b, c;
-    cin >> a >> b >> c;
-    if (a == 1) {
-      s->update(1, 0, n - 1, b, c);
-    } else {
-      auto x = s->query(1, 0, n - 1, b, c - 1);
-      cout << x.minimum << " " << x.cnt << "\n";
-    }
+// demo: random point updates against a plain array
+int main() {
+  mt19937 rng(1);
+  int n = 20;
+  vi a(n);
+  for (auto& x : a) x = rng() % 5;
+  SEGTREE s(n, a);
+  FOR(it, 1, 2000) {
+    int p = rng() % n, v = rng() % 5;
+    s.update(1, 0, n - 1, p, v);
+    a[p] = v;
+    int l = rng() % n, r = rng() % n;
+    if (l > r) swap(l, r);
+    node x = s.query(1, 0, n - 1, l, r);
+    ll mn = *min_element(a.begin() + l, a.begin() + r + 1);
+    assert(x.minimum == mn && x.cnt == count(a.begin() + l, a.begin() + r + 1, mn));
   }
+  cout << "ok" << nl;
 }

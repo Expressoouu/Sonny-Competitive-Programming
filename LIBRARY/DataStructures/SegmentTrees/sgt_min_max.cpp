@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -77,13 +77,23 @@ node query(int x, int l, int r, int lq, int rq) {
   node b = query(x << 1 | 1, m + 1, r, lq, rq);
   return merge(a, b);
 }
-int32_t main() {
-  cin.tie(0);
-  cout.tie(0)->sync_with_stdio(0);
-  cin >> n >> q;
-  FOR(i, 0, n - 1) cin >> a[i];
-
-  build(1, 0, n - 1);                 // build the Tree
-  update(1, 0, n - 1, 2, 8);          // update
-  node x = query(1, 0, n - 1, 4, 9);  // query which return the node.
+// demo: max subarray sum (empty allowed) against brute force
+int main() {
+  mt19937 rng(1);
+  n = 15;
+  FOR(i, 0, n - 1) a[i] = (ll)(rng() % 21) - 10;
+  build(1, 0, n - 1);
+  FOR(it, 1, 1000) {
+    int p = rng() % n, v = (int)(rng() % 21) - 10;
+    update(1, 0, n - 1, p, v);
+    int l = rng() % n, r = rng() % n;
+    if (l > r) swap(l, r);
+    ll best = 0;
+    FOR(i, l, r) {
+      ll s = 0;
+      FOR(j, i, r) s += a[j], best = max(best, s);
+    }
+    assert(query(1, 0, n - 1, l, r).mss == best);
+  }
+  cout << "ok" << nl;
 }

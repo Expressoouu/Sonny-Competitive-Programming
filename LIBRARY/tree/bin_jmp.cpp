@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -30,32 +30,33 @@ void dfs(int u = 1, int p = 0) {
   }
 }
 
-signed main() {
-  cin.tie(0);
-  cout.tie(0)->sync_with_stdio(0);
-  cin >> n;
-  for (int i = 1; i <= n - 1; i++) {
-    int a, b;
-    cin >> a >> b;
-    adj[a].push_back(b);
-    adj[b].push_back(a);
-  }
+// using DP to create a sparse table structure, nodes 1..n
+void build() {
   dfs();
-  // using DP to create a sparse table structure
   for (int l = 1; l < LOG; l++) {
     for (int j = 1; j <= n; j++) {
       dp[l][j] = dp[l - 1][dp[l - 1][j]];
     }
   }
+}
 
-  int node, k;
-  cin >> node >> k;
-
+// k-th ancestor of node, 0 if it does not exist
+int kth(int node, int k) {
   // using the set bits to jump from nodes to nodes
   for (int i = 0; i < LOG; i++) {
     if (k & (1 << i)) node = dp[i][node];
   }
+  return node;
+}
 
-  cout << node;
-  nl;
+// demo: path 1-2-3-4-5
+int main() {
+  n = 5;
+  FOR(i, 1, n - 1) {
+    adj[i].push_back(i + 1);
+    adj[i + 1].push_back(i);
+  }
+  build();
+  assert(kth(5, 0) == 5 && kth(5, 3) == 2 && kth(5, 4) == 1 && kth(5, 5) == 0);
+  cout << "ok" << nl;
 }

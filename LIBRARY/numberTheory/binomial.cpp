@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -45,8 +45,11 @@ struct BINO {
   ll nCR(ll n, ll r) { return (((fact[n] * inv[n - r]) % MOD) * inv[r]) % MOD; }
 };
 
-int32_t main() {
-  cout.tie(0);
-  cin.tie(0);
-  ios::sync_with_stdio(false);
+// demo
+int main() {
+  BINO b(100);
+  assert(b.nCR(5, 2) == 10 && b.nPR(5, 2) == 20 && b.fac(5) == 120);
+  FOR(n, 1, 100)
+  FOR(r, 1, n - 1) assert(b.nCR(n, r) == (b.nCR(n - 1, r) + b.nCR(n - 1, r - 1)) % MOD);
+  cout << "ok" << nl;
 }

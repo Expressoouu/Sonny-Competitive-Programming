@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -31,19 +31,15 @@ int qry(int l, int r) {
   };
   return sm(r) - sm(l - 1);
 }
-int32_t main() {
-  cin.tie(0);
-  cout.tie(0)->sync_with_stdio(0);
-  cin >> N;
-  ar.resize(N);
-  bt.resize(N + 1);
-
-  for (int i = 0; i < N; i++) {
-    cin >> ar[i];
-  }
-  // constructing
-  for (int i = 1; i <= N; i++) {
-    update(i, ar[i - 1]);
-  }
-  cout << qry(1, 7) << endl;
+// demo: against a plain array
+int main() {
+  vi a = {5, 2, 8, 1, 9, 3, 7};
+  N = a.size();
+  bt.assign(N + 1, 0);
+  FOR(i, 1, N) update(i, a[i - 1]);
+  update(3, 4);
+  a[2] += 4;
+  FOR(l, 1, N)
+  FOR(r, l, N) assert(qry(l, r) == accumulate(a.begin() + l - 1, a.begin() + r, 0LL));
+  cout << "ok" << nl;
 }

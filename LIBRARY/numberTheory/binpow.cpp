@@ -6,7 +6,7 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
@@ -27,8 +27,9 @@ ll bin_pow(ll b, ll e) {
   return res;
 }
 
-int32_t main() {
-  cout.tie(0);
-  cin.tie(0);
-  ios::sync_with_stdio(false);
+// demo
+int main() {
+  assert(bin_pow(2, 10) == 1024 && bin_pow(7, 0) == 1);
+  assert(bin_pow(3, MOD - 1) == 1);  // fermat
+  cout << "ok" << nl;
 }

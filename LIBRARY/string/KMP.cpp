@@ -6,20 +6,18 @@ using ll = long long;
 using vi = std::vector<ll>;
 // macros
 #define nl "\n"
-#define sz(a) (ll) a.size();
+#define sz(a) ((ll)(a).size())
 #define all(a) begin(a), end(a)
 #define FOR(i, a, b) for (int i = a; i <= (int)b; i++)
 #define ROF(i, a, b) for (int i = a; i >= (int)b; i--)
 
 // " Is man one of God’s blunders or is God one of man’s blunder?? "
 
-// builds the KMP failure/prefix function (lps) for string s
-int main() {
-  string s;
-  cin >> s;
+// builds the KMP failure function: lps[i] = longest proper border of s[0..i),
+// lps[0] = -1
+vector<int> kmp(const string &s) {
   int n = s.size();
-
-  int lps[n + 1];
+  vector<int> lps(n + 1);
   lps[0] = -1;
   int i = 0, j = -1;
   while (i < n) {
@@ -27,5 +25,11 @@ int main() {
     j++, i++;
     lps[i] = j;
   }
-  for (int k = 0; k <= n; k++) cout << lps[k] << " ";
+  return lps;
+}
+
+// demo
+int main() {
+  assert((kmp("aabaaab") == vector<int>{-1, 0, 1, 0, 1, 2, 2, 3}));
+  cout << "ok" << nl;
 }

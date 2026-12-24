@@ -1,4 +1,13 @@
-# Competitive Programming
+<p align="center">
+  <img src="assets/banner.svg" alt="Competitive Programming: a breadth-first search finding a shortest path on a grid" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white" alt="C++20">
+  <img src="https://img.shields.io/badge/compiler-GCC-A42E2B?logo=gnu&logoColor=white" alt="GCC">
+  <a href="LIBRARY/README.md"><img src="https://img.shields.io/badge/snippets-68-3fb950" alt="68 snippets"></a>
+  <a href="Roadmap.md"><img src="https://img.shields.io/badge/topics-roadmap-1f6feb" alt="Roadmap"></a>
+</p>
 
 My C++ solutions, plus a library of algorithms and data structures I reuse in contests.
 

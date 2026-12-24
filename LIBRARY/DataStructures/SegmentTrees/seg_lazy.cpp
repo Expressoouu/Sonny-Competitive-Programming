@@ -79,7 +79,7 @@ int32_t main() {
   cout.tie(0)->sync_with_stdio(0);
   int n, q;
   cin >> n >> q;
-  FOR(i, 0, n) cin >> ar[i];
+  FOR(i, 0, n - 1) cin >> ar[i];
   build(1, 0, n - 1);
   while (q--) {
     int ch;

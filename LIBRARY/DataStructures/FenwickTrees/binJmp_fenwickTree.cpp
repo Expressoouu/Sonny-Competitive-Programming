@@ -33,11 +33,12 @@ void update(int i, int v) {
     bit[i] += v;
   }
 }
-// binary jump to find smallest index whose prefix sum >= x
+// binary jump to find smallest index whose prefix sum >= x (values must be >= 0)
+// returns N + 1 if the total is less than x
 int lw_bound(int x) {
   int cp = 0, csum = 0;
-  for (int i = log2(x); i >= 0; i--) {
-    if (bit[cp + (1 << i)] + csum < x) {
+  for (int i = __lg(N); i >= 0; i--) {
+    if (cp + (1 << i) <= N && bit[cp + (1 << i)] + csum < x) {
       cp = cp + (1 << i);
       csum += bit[cp];
     }
@@ -45,14 +46,13 @@ int lw_bound(int x) {
   return ++cp;
 }
 
+// demo
 int main() {
-  cin >> N;
-  ar.resize(N + 1);
-  bit.resize(N + 1);
-  for (int i = 1; i <= N; i++) {
-    cin >> ar[i];
-    update(i, ar[i]);
-  }
-
-  cout << qry(1, N) << endl;
+  N = 5;
+  bit.assign(N + 1, 0);
+  int vals[] = {2, 0, 3, 1, 4};
+  for (int i = 1; i <= N; i++) update(i, vals[i - 1]);
+  assert(qry(1, N) == 10 && qry(2, 4) == 4);
+  assert(lw_bound(1) == 1 && lw_bound(3) == 3 && lw_bound(10) == 5 && lw_bound(100) == N + 1);
+  cout << "ok" << endl;
 }

@@ -17,7 +17,7 @@ const int MXN = 2e5 + 10;
 const ll INF = 1e18 + 10;
 const int MOD = 1e9 + 7;
 
-const int LOG = 30 + 5;
+const int LOG = 20;  // 2^20 > MXN; must stay below 31 for 1 << l
 int n, dp[LOG][MXN], dep[MXN];
 vector<int> adj[MXN];
 
@@ -43,7 +43,7 @@ int lca(int n1, int n2) {
   n2 = lift(n2, dep[n2] - min(dep[n1], dep[n2]));
   if (n1 == n2) return n1;
 
-  for (int l = LOG; l >= 0; l--) {
+  for (int l = LOG - 1; l >= 0; l--) {
     if (dp[l][n1] != dp[l][n2]) {
       n1 = dp[l][n1];
       n2 = dp[l][n2];
@@ -56,13 +56,10 @@ int dis(int n1, int n2) {
   return dep[n1] + dep[n2] -
          2 * dep[lca(n1, n2)];  // -> pretty much self explainatory.
 }
+// demo: tree 1-2, 1-3, 2-4, 2-5
 signed main() {
-  cin.tie(0);
-  cout.tie(0)->sync_with_stdio(0);
-  cin >> n;
-  for (int i = 1; i <= n - 1; i++) {
-    int a, b;
-    cin >> a >> b;
+  n = 5;
+  for (auto [a, b] : {pair{1, 2}, {1, 3}, {2, 4}, {2, 5}}) {
     adj[a].push_back(b);
     adj[b].push_back(a);
   }
@@ -72,6 +69,7 @@ signed main() {
       dp[l][j] = dp[l - 1][dp[l - 1][j]];
     }
   }
-  cout << dis(1, 9) << endl;
-  cout << lca(8, 12) << endl;
+  assert(lca(4, 5) == 2 && lca(4, 3) == 1 && lca(2, 4) == 2);
+  assert(dis(4, 3) == 3 && dis(5, 5) == 0);
+  cout << "ok" << nl;
 }

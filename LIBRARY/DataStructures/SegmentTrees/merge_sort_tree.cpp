@@ -30,9 +30,10 @@ void build(int x, int lt, int rt) {
 }
 // point update: replaces value at index p with v in every covering node
 void update(int x, int lt, int rt, int p, int v) {
+  seg[x].erase(seg[x].find(a[p]));  // erase one copy, not every duplicate
+  seg[x].insert(v);
   if (lt == rt) {
-    seg[x].erase(a[p]);
-    seg[x].insert(v);
+    a[p] = v;  // the leaf is last, so ancestors still saw the old value
     return;
   }
   int mid = (lt + rt) / 2;
@@ -40,9 +41,6 @@ void update(int x, int lt, int rt, int p, int v) {
     update(x * 2, lt, mid, p, v);
   else
     update(x * 2 + 1, mid + 1, rt, p, v);
-  seg[x].erase(a[p]);
-  seg[x].insert(v);
-  return;
 }
 // smallest value >= x within range [lx, rx]
 int query(int node, int l, int r, int lx, int rx, int x) {
@@ -56,8 +54,16 @@ int query(int node, int l, int r, int lx, int rx, int x) {
   return min(query(node * 2, l, mid, lx, rx, x),
              query(node * 2 + 1, mid + 1, r, lx, rx, x));
 }
+// demo
 int32_t main() {
-  ios_base::sync_with_stdio(false);
-  cin.tie(NULL);
-  cout.tie(NULL);
+  n = 4;
+  int vals[] = {5, 5, 2, 9};
+  copy(vals, vals + n, a);
+  build(1, 0, n - 1);
+  update(1, 0, n - 1, 0, 7);  // 7 5 2 9
+  assert(query(1, 0, n - 1, 0, 1, 5) == 5);
+  update(1, 0, n - 1, 0, 1);  // 1 5 2 9
+  assert(query(1, 0, n - 1, 0, 3, 6) == 9);
+  assert(query(1, 0, n - 1, 0, 0, 2) == INT_MAX);
+  cout << "ok" << nl;
 }

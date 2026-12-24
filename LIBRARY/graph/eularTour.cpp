@@ -37,7 +37,7 @@ int32_t main() {
   cout.tie(0)->sync_with_stdio(0);
   cin >> n;
   e = n - 1;
-  FOR(i, 0, e) {
+  FOR(i, 1, e) {
     int a, b;
     cin >> a >> b;
     adj[a].push_back(b);

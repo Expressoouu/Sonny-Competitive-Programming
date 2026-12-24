@@ -22,17 +22,17 @@ struct SIEVE {
   // sieve of eratosthenes up to N, collects all primes
   SIEVE(ll N) {
     sieve = vector<ll>(N + 10);
-    sieve[0] = sieve[1] = 1;
+    sieve[1] = 1;
     for (ll i = 2; i <= N; i++) {
       if (!sieve[i]) {
-        // sieve[i] = i;
+        sieve[i] = i;  // sieve[x] = smallest prime factor of x
         primes.push_back(i);
-        for (ll j = i * i; j <= N; j += i) sieve[j] = 1;
-        // for ( ll j = i * i ; j <= N; j += i) sieve[j] = i ;
+        for (ll j = i * i; j <= N; j += i)
+          if (!sieve[j]) sieve[j] = i;
       }
     }
   }
-  // returns the set of distinct prime factors of x
+  // returns the set of distinct prime factors of x (1 <= x <= N)
   set<ll> get(ll x) {
     set<ll> r;
     while (x != 1) {
@@ -43,9 +43,11 @@ struct SIEVE {
   }
 };
 
+// demo
 int32_t main() {
-  cout.tie(0);
-  cin.tie(0);
-  ios::sync_with_stdio(false);
-  SIEVE *s = new SIEVE(2e6);
+  SIEVE s(100);
+  assert(s.primes.size() == 25);
+  assert((s.get(60) == set<ll>{2, 3, 5}));
+  assert((s.get(97) == set<ll>{97}) && s.get(1).empty());
+  cout << "ok" << nl;
 }

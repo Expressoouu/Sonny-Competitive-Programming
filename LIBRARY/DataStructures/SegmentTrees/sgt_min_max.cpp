@@ -81,7 +81,7 @@ int32_t main() {
   cin.tie(0);
   cout.tie(0)->sync_with_stdio(0);
   cin >> n >> q;
-  FOR(i, 0, n) cin >> a[i];
+  FOR(i, 0, n - 1) cin >> a[i];
 
   build(1, 0, n - 1);                 // build the Tree
   update(1, 0, n - 1, 2, 8);          // update

@@ -33,7 +33,7 @@ int32_t main() {
   cout.tie(0)->sync_with_stdio(0);
   cin >> n;
   dis.resize(n + 1);
-  FOR(i, 0, n - 1) {
+  FOR(i, 1, n - 1) {
     int a, b;
     cin >> a >> b;
     adj[a].push_back(b);

@@ -14,17 +14,17 @@ using vi = std::vector<ll>;
 // " Is man one of God’s blunders or is God one of man’s blunder?? "
 int a, b, d, k;
 vi num;
-int dp[12][12][2];
+int dp[12][12][2][2];
 
 // counts numbers with exactly k digits equal to d, digit by digit
-int call(int pos, int cnt, int f) {
+int call(int pos, int cnt, int f, int st) {
   // terminating conditions
   if (cnt > k)
     return 0;
   if (pos == (long long)num.size())
-    return cnt == k;
-  if (dp[pos][cnt][f] != -1)
-    return dp[pos][cnt][f];
+    return (st ? cnt : d == 0) == k;  // the number 0 has one digit
+  if (dp[pos][cnt][f][st] != -1)
+    return dp[pos][cnt][f][st];
 
   // defining limits
   int LMT, res = 0;
@@ -38,15 +38,17 @@ int call(int pos, int cnt, int f) {
     int nf = f;
     if (f == 0 && dgt < LMT)
       nf = 1; // checking if number getting smaller
-    if (dgt == d)
+    int nst = st || dgt != 0;  // leading zeros are not digits
+    if (nst && dgt == d)
       ncnt++; // checking if count of D increasing
     if (ncnt <= k)
-      res += call(pos + 1, ncnt, nf); // only call if count <=k
+      res += call(pos + 1, ncnt, nf, nst); // only call if count <=k
   }
-  return dp[cnt][pos][f] = res;
+  return dp[pos][cnt][f][st] = res;
 }
 // counts valid numbers in [0, a] via digit dp
 int _dp(int a) {
+  if (a < 0) return 0;
   num.clear();
   while (a) {
     num.push_back(a % 10);
@@ -54,10 +56,16 @@ int _dp(int a) {
   }
   reverse(begin(num), end(num));
   memset(dp, -1, sizeof(dp));
-  return call(0, 0, 0);
+  return call(0, 0, 0, 0);
 }
+// demo: checks every range [0, hi] against brute force
 int main() {
-  cin.tie(0)->sync_with_stdio(0);
-  cin >> a >> b >> d >> k;
-  cout << _dp(b) - _dp(a - 1) << nl;
+  for (d = 0; d <= 9; d++)
+    for (k = 0; k <= 3; k++)
+      for (int hi = 0, brute = 0; hi <= 1200; hi++) {
+        string s = to_string(hi);
+        brute += count(all(s), '0' + d) == k;
+        assert(_dp(hi) == brute);
+      }
+  cout << "ok" << nl;
 }

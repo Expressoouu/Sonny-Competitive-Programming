@@ -13,29 +13,29 @@ using vi = std::vector<ll>;
 
 // " Is man one of God’s blunders or is God one of man’s blunder?? "
 
-// standard BFS from node 1, records parent of each visited node
-int main() {
-  int n, e;
-  cin >> n >> e;
-  vector<vector<int>> graph(n + 1);
-  FOR(i, 1, n) {
-    int u, v;
-    cin >> u >> v;
-    graph[u].push_back(v);
-    graph[v].push_back(u);
-  }
-  vector<int> vis(n + 1), p(n + 1);
+// standard BFS from src, records parent of each visited node
+vector<int> bfs(const vector<vector<int>> &graph, int src) {
+  vector<int> vis(graph.size()), p(graph.size());
   queue<int> q;
-  q.push(1);
+  q.push(src);
+  vis[src] = 1;
   while (!q.empty()) {
     int u = q.front();
     q.pop();
-    vis[u] = 1;
     for (auto v : graph[u]) {
       if (!vis[v]) {
-        q.push(v);
+        vis[v] = 1;  // mark on push so a node is queued once
         p[v] = u;
+        q.push(v);
       }
     }
   }
+  return p;
+}
+
+// demo: triangle 1-2-3 plus 3-4
+int main() {
+  vector<vector<int>> graph = {{}, {2, 3}, {1, 3}, {1, 2, 4}, {3}};
+  assert((bfs(graph, 1) == vector<int>{0, 0, 1, 1, 3}));
+  cout << "ok" << nl;
 }

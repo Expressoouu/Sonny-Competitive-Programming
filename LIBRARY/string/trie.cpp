@@ -28,46 +28,57 @@ struct node {
 struct Trie {
   node *t;
   Trie() { t = new node(); }
-  // inserts string s into the trie
+  // inserts string s into the trie; prefix = number of words through a node
   void insert(string s) {
     node *curr = t;
     for (auto c : s) {
-      curr->prefix++;
       int x = c - 'a';
       if (curr->child[x] == NULL) {
         curr->child[x] = new node();
       }
       curr = curr->child[x];
+      curr->prefix++;
     }
     curr->wend.push_back(s);
     curr->leaf = 1;
   }
-  // removes string s from the trie
+  // removes one copy of string s; does nothing if s was never inserted
   void remove(string &s) {
     node *curr = t;
     for (auto c : s) {
-      curr->prefix--;
-      if (curr->child[c - 'a'] == NULL)
-        return;
       curr = curr->child[c - 'a'];
+      if (curr == NULL) return;
     }
+    if (curr->wend.empty()) return;
     curr->wend.pop_back();
+    curr->leaf = !curr->wend.empty();
+    curr = t;
+    for (auto c : s) {
+      curr = curr->child[c - 'a'];
+      curr->prefix--;
+    }
   }
-  // checks whether s exists as a prefix in the trie
+  // checks whether s is a prefix of any stored word
   bool search(string &s) {
     node *curr = t;
     for (auto c : s) {
-      if (curr->child[c - 'a'] == NULL)
-        return 0;
       curr = curr->child[c - 'a'];
+      if (curr == NULL || curr->prefix == 0) return 0;
     }
     return 1;
   }
 };
+// demo
 int main() {
-  Trie *t = new Trie();
-  t->insert("siddhant");
-  t->insert("sid");
-  string s = "sidd";
-  cout << t->search(s) << endl;
+  Trie t;
+  t.insert("siddhant");
+  t.insert("sid");
+  string sid = "sid", sidd = "sidd", full = "siddhant", nope = "si";
+  assert(t.search(sidd));
+  t.remove(nope);  // not a stored word
+  t.remove(full);
+  assert(!t.search(sidd) && t.search(sid));
+  t.remove(sid);
+  assert(!t.search(sid));
+  cout << "ok" << endl;
 }

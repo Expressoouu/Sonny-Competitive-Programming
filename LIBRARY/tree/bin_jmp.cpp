@@ -17,7 +17,7 @@ const int MXN = 2e5 + 10;
 const ll INF = 1e18 + 10;
 const int MOD = 1e9 + 7;
 
-const int LOG = 30 + 5;
+const int LOG = 20;  // 2^20 > MXN; must stay below 31 for 1 << l
 int n, dp[LOG][MXN];
 vector<int> adj[MXN];
 
